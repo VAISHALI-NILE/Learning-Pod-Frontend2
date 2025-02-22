@@ -1,0 +1,51 @@
+.card-container {
+  width: 300px; /* Adjusted the width for a standard card size */
+  height: auto;
+  padding: 20px;
+  margin: 20px;
+  color: black;
+  border: 2px solid #527853;
+  background-color: #fdfdfd; /* Slightly off-white background */
+  border-radius: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-container:hover {
+  transform: translateY(-10px); /* A subtle lift effect on hover */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Enhanced shadow on hover */
+}
+
+.card-container h3 {
+  font-size: 1.5em;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.card-container p {
+  font-size: 1em;
+  color: #666;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.card-container button {
+  background-color: #527853;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1em;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.exbtn {
+  background-color: #527853;
+}
+.exbtn:hover {
+  background: linear-gradient(to right, #ee7214, #f08534);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(238, 114, 20, 0.2);
+}
