@@ -5,7 +5,7 @@ import { Button, Field, SelectField, TextField, Alert } from "../ui/primitives";
 import { TagInput } from "../ui/TagInput";
 import { PodCard } from "./PodCard";
 
-export const emptyPod = {
+const emptyPod = {
   name: "", description: "", subject: "", tags: [], goals: [], max_members: 12,
   is_public: true, join_policy: "approval", schedule: "",
 };
