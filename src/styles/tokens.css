@@ -1,0 +1,58 @@
+:root {
+  /* Palette: "a calm, collaborative space for focused learning" */
+  --bg: #f7f8f5;
+  --surface: #ffffff;
+  --surface-2: #eef0ea;
+  --surface-3: #e7eae2;
+  --border: #e3e6e0;
+  --border-strong: #cfd4cb;
+  --text: #20252b;
+  --text-2: #4a525b;
+  --muted: #737b84;
+  --accent: #635bdb;
+  --accent-hover: #5249c9;
+  --accent-soft: #eceafb;
+  --accent-ink: #3f37a8;
+  --green: #8ccfad;
+  --green-soft: #e4f4eb;
+  --green-ink: #2f6e4f;
+  --amber-soft: #fbf1dc;
+  --amber-ink: #7a5514;
+  --danger: #c4453c;
+  --danger-soft: #fbeae8;
+  --focus: 0 0 0 3px rgba(99, 91, 219, 0.35);
+
+  --font-body: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Manrope Variable", "Manrope", var(--font-body);
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: clamp(2rem, 4.2vw, 3.25rem);
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-pill: 999px;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 72px;
+
+  --shadow-sm: 0 1px 2px rgba(32, 37, 43, 0.05);
+  --shadow-md: 0 1px 2px rgba(32, 37, 43, 0.04), 0 8px 24px -12px rgba(32, 37, 43, 0.14);
+  --shadow-lg: 0 24px 60px -20px rgba(32, 37, 43, 0.3);
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --sidebar-w: 248px;
+  --topbar-h: 64px;
+  --content-max: 1120px;
+}
