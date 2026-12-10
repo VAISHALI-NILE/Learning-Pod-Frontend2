@@ -46,6 +46,8 @@ test("auth validation, wrong password, logout and protected routes", async ({ pa
   await expect(page.getByText("Incorrect email or password.")).toBeVisible();
 
   await loginUI(page, p);
+  await expect(page).toHaveURL(/\/onboarding/); // not onboarded yet
+  await page.goto("/dashboard");
   await page.getByRole("button", { name: "Account menu" }).click();
   await page.getByRole("menuitem", { name: "Sign out" }).click();
   await expect(page).toHaveURL(/\/login/);
@@ -98,7 +100,7 @@ test("owner creates a pod, schedules a session, posts and shares a resource", as
   await page.getByRole("button", { name: "Share resource" }).click();
   await page.getByLabel("Title").fill("Mechanism cheat sheet");
   await page.getByLabel("Link").fill("https://example.com/mechanisms");
-  await page.getByLabel("Folder").fill("Cheat sheets");
+  await page.getByLabel("Folder", { exact: true }).fill("Cheat sheets");
   await page.getByRole("button", { name: "Share", exact: true }).click();
   await expect(page.getByText("Mechanism cheat sheet")).toBeVisible();
   await expect(page.getByRole("button", { name: "Cheat sheets" })).toBeVisible();
@@ -191,7 +193,7 @@ test("private pods are hidden from discovery and joined with an invite link", as
   await page.goto(`/discover?q=${encodeURIComponent(name)}`);
   await expect(page.getByText("No pods match")).toBeVisible();
   await page.goto(`/pods/${pod.id}`);
-  await expect(page.getByText("Not found")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Not found" })).toBeVisible();
 
   // Owner copies the invite link from Manage
   const oc = await browser.newContext({ permissions: ["clipboard-read", "clipboard-write"] });
