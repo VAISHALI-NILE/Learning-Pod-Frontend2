@@ -120,7 +120,7 @@ export function Peas({ count, max, showLabel = true }) {
   const filled = max ? Math.max(count > 0 ? 1 : 0, Math.round((count / max) * slots)) : Math.min(count, 8);
   return (
     <span className="peas" aria-label={max ? `${count} of ${max} members` : `${count} members`} role="img">
-      {Array.from({ length: slots }).map((_, i) => <span key={i} className={`pea ${i < filled ? "" : "empty"}`} />)}
+      {Array.from({ length: slots }).map((_, i) => <span key={i} className={`pea ${i < filled ? "" : "pea-off"}`} />)}
       {showLabel && <span className="peas-label" aria-hidden="true">{count}{max ? `/${max}` : ""}</span>}
     </span>
   );

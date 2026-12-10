@@ -12,7 +12,7 @@ function AuthLayout({ title, subtitle, children, footer }) {
       <div className="auth-side" aria-hidden="true">
         <Link to="/" className="auth-logo"><Logo /></Link>
         <div className="auth-quote">
-          <div className="auth-peas"><span /><span /><span /><span className="empty" /></div>
+          <div className="auth-peas"><span /><span /><span /><span className="pea-off" /></div>
           <p>Small groups. Regular sessions. Steady progress.</p>
         </div>
       </div>

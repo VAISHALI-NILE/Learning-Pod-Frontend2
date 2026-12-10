@@ -40,7 +40,7 @@ export default function Landing() {
               <div className="row"><span className="eyebrow">Mathematics</span><div className="spacer" /><span className="chip chip-green">Open</span></div>
               <h3>Linear Algebra Night Owls</h3>
               <p className="small muted">Weekly problem sets and midterm prep for MATH 201.</p>
-              <div className="row"><Peas count={5} max={8} /><span className="xs muted">Tue &amp; Thu, 7pm</span></div>
+              <div className="row"><Peas count={5} max={8} /><span className="xs muted" style={{ whiteSpace: "nowrap" }}>Tue &amp; Thu, 7pm</span></div>
             </div>
             <div className="hero-card hero-card-session">
               <div className="session-date"><span className="session-month">Thu</span><span className="session-day">12</span></div>
