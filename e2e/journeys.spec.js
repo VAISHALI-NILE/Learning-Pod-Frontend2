@@ -118,7 +118,8 @@ test("owner creates a pod, schedules a session, posts and shares a resource", as
 
   // Dashboard reflects real data
   await page.getByRole("link", { name: "Home" }).first().click();
-  await expect(page.getByText("SN1 vs SN2 drills")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "SN1 vs SN2 drills" })).toBeVisible();
+  await expect(page.getByText("Scheduled “SN1 vs SN2 drills", { exact: false })).toBeVisible();
   await expect(page.getByRole("link", { name }).first()).toBeVisible();
   await expect(page.getByText(`Created ${name}`)).toBeVisible();
 });
