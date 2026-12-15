@@ -91,7 +91,7 @@ Accessibility: semantic landmarks and a skip link; every input has a visible lab
 The app is a static single-page app.
 
 - Build: `npm run build`, output `dist/`
-- Environment: `VITE_API_URL=https://<your-api-host>` (set at build time)
+- Environment: `VITE_API_URL` is read at build time. `.env.production` points production builds (including Vercel previews) at `https://learning-pod-api.onrender.com`; a `VITE_API_URL` set in the host overrides it
 - SPA routing: `vercel.json` (Vercel) and `public/_redirects` (Netlify) rewrite every path to `index.html`. On other static hosts, configure the same fallback.
 
 Remember to add the deployed frontend origin to the API's `CORS_ORIGINS` and to set the API's `APP_URL` to it, so password reset links point to the right place.
