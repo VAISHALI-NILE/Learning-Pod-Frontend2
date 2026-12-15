@@ -6,8 +6,16 @@ export default defineConfig({
   base: "/",
   build: {
     outDir: "dist",
+    rollupOptions: {
+      output: {
+        manualChunks: { vendor: ["react", "react-dom", "react-router-dom", "@tanstack/react-query"] },
+      },
+    },
   },
-  server: {
-    historyApiFallback: true,
+  test: {
+    environment: "jsdom",
+    setupFiles: ["./src/test/setup.js"],
+    include: ["src/**/*.test.{js,jsx}"],
+    css: false,
   },
 });
