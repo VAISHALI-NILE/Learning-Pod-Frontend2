@@ -70,9 +70,10 @@ Profiles and onboarding, password reset, a proper pod detail page, leaving a pod
 
 ## Rebuild decisions
 
-- **Kept**: the Learning Pod concept, the React + Vite / Express + MongoDB stack, the existing `users` and `pods` collections and field names (so existing data still works), the invite-code concept, public/private pods, request-based joining, discussion and resource sharing, and the `src/app.js` entry point used by the host.
+- **Kept**: the Learning Pod concept, the React + Vite / Express stack, the invite-code concept, public/private pods, request-based joining, discussion and resource sharing, and the `src/app.js` entry point used by the host.
 - **Replaced** chat with a pod discussion board (posts plus owner announcements, refreshed every 30 seconds). This needs no extra real-time infrastructure or cost; WebSocket-based chat can be added later if needed.
-- **Replaced** Firebase Storage and Gemini auto-foldering with files stored in MongoDB (with size limits) and user-chosen folders. This removes two paid or credentialed external dependencies. If storage needs grow, moving files to S3, R2 or similar is a contained change in `services/uploads.js` and `stored_files`.
+- **Replaced** MongoDB with PostgreSQL (free hosting on Neon), with a tested one-off import (`npm run import-legacy` in the backend) that carries over existing users (passwords keep working), pods, members, join requests, chat and links.
+- **Replaced** Firebase Storage and Gemini auto-foldering with files stored in the database (with size limits) and user-chosen folders. This removes two paid or credentialed external dependencies. If storage needs grow, moving files to S3, R2 or similar is a contained change in `services/uploads.js` and `stored_files`.
 - **Removed**: the tasks and submissions feature (broken and not tied to pods; replaced by pod goals, personal goals, sessions and check-ins), the single-user whiteboard (not collaborative and outside the core scope; it remains in git history), and the misleading "video call" claims.
 - **Added**: profiles and onboarding, password reset, sessions with RSVP and check-in, notifications, a student directory with invitations, moderation reports, an activity log, goals, server-side permissions throughout, validation, rate limits, tests and CI.
 - Legacy join requests, chat messages and embedded resources can be carried over with the non-destructive `npm run migrate` script in the backend.

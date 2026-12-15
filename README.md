@@ -35,11 +35,11 @@ Run the API alongside it (see the backend README). The API's `CORS_ORIGINS` must
 | `npm run preview` | Serve the production build |
 | `npm run lint` | ESLint |
 | `npm test` | Unit and component tests (Vitest + Testing Library) |
-| `npm run e2e` | Playwright end-to-end tests (starts the real API and needs MongoDB, see below) |
+| `npm run e2e` | Playwright end-to-end tests (starts the real API and database, see below) |
 
 ### End-to-end tests
 
-The E2E suite drives the real UI against the real API and database; nothing is mocked. It expects the backend checked out next to this repo (or `BACKEND_DIR=/path/to/backend`) and a MongoDB at `MONGODB_URI` (default `mongodb://127.0.0.1:27017/learning_pod_e2e`).
+The E2E suite drives the real UI against the real API and database; nothing is mocked. It expects the backend checked out next to this repo (or `BACKEND_DIR=/path/to/backend`). Without `DATABASE_URL` the API uses an in-memory PGlite database (the Postgres engine, no server needed); set `DATABASE_URL=postgres://...` to use a real PostgreSQL server.
 
 ```bash
 npx playwright install chromium
@@ -48,7 +48,7 @@ npm run e2e
 
 Journeys covered: sign up and onboarding, validation and auth errors, sign out and protected routes, creating a pod, scheduling a session, posting an announcement, sharing link and file resources (including download), discovery with search and filters, requesting to join and owner approval, time-zone display across two viewers, private pods and invite links, owner invitations from a profile, and a mobile pass that checks the bottom navigation and horizontal overflow on key pages. `e2e/screenshots.spec.js` captures every major page at desktop and mobile sizes.
 
-CI (`.github/workflows/ci.yml`) runs lint, unit tests and the build, then the E2E suite with a MongoDB service container and the backend branch of the same name. Screenshots are uploaded as a build artifact.
+CI (`.github/workflows/ci.yml`) runs lint, unit tests and the build, then the E2E suite with a PostgreSQL service container and the backend branch of the same name. Screenshots are uploaded as a build artifact.
 
 ## Architecture
 

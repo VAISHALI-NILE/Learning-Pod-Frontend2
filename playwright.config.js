@@ -1,7 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
-// E2E runs against the real API and a real MongoDB.
-// BACKEND_DIR points at a checkout of learning-pod-backend; MONGODB_URI at a database.
+// E2E runs against the real API and a real PostgreSQL database.
+// BACKEND_DIR points at a checkout of learning-pod-backend; DATABASE_URL at a
+// database (CI uses a postgres service; locally it defaults to an in-memory PGlite).
 const API = process.env.E2E_API_URL || "http://127.0.0.1:8000";
 const WEB = process.env.E2E_WEB_URL || "http://127.0.0.1:4173";
 const backendDir = process.env.BACKEND_DIR || "../learning-pod-backend";
@@ -35,7 +36,7 @@ export default defineConfig({
       env: {
         NODE_ENV: "development",
         PORT: "8000",
-        MONGODB_URI: process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/learning_pod_e2e",
+        DATABASE_URL: process.env.DATABASE_URL || "pglite://memory",
         JWT_SECRET: "e2e-only-secret-not-for-production-0123456789",
         CORS_ORIGINS: WEB,
         APP_URL: WEB,
